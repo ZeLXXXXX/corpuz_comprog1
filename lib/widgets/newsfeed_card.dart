@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:corpuz_comprog1/constants.dart';
 import 'package:corpuz_comprog1/widgets/custom_text.dart';
 
@@ -23,191 +22,226 @@ class NewsfeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenUtilSp = ScreenUtil().setSp(10);
-    final screenUtilWidth = ScreenUtil().setWidth(10);
-    final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
-    final screenUtilIconSize = ScreenUtil().setSp(15);
+    final bool hasImage =
+        postImageUrl != null && postImageUrl!.trim().isNotEmpty;
 
-    return Card(
-      margin: EdgeInsets.all(screenUtilSp),
-      child: Padding(
-        padding: EdgeInsets.all(screenUtilSp),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 620),
+        child: Card(
+          color: lpDarkPlum,
+          elevation: 2,
+          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: lpWineBerry.withValues(alpha: 0.75),
+              width: 1,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _UserAvatarWidget(imageUrl: avatarUrl),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                // Post Header
+                Row(
                   children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
+                    _DefaultAvatar(imageUrl: avatarUrl, radius: 20),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: userName,
+                            fontSize: 15,
+                            color: lpSoftBlush,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: 'Frutiger',
+                          ),
+                          const SizedBox(height: 3),
+                          Row(
+                            children: [
+                              CustomText(
+                                text: date,
+                                fontSize: 12,
+                                color: lpWarmAmber.withValues(alpha: 0.85),
+                                fontFamily: 'Frutiger',
+                              ),
+                              const SizedBox(width: 4),
+                              Icon(
+                                Icons.public,
+                                size: 14,
+                                color: lpWarmAmber.withValues(alpha: 0.85),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
+                    const Icon(Icons.more_horiz, color: lpSoftBlush),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                // Post Text
+                CustomText(
+                  text: postContent,
+                  fontSize: hasImage ? 14 : 15,
+                  color: lpSoftBlush,
+                  fontFamily: 'Frutiger',
+                ),
+
+                // Image (only shown when postImageUrl is non-empty)
+                if (hasImage) ...[
+                  const SizedBox(height: 12),
+                  _PostImage(imageUrl: postImageUrl!),
+                ],
+
+                const SizedBox(height: 12),
+                Divider(height: 1, color: lpWineBerry),
+
+                // Like & Comment Action Row
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      TextButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(
+                          Icons.thumb_up,
+                          size: 18,
+                          color: lpWarmAmber,
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
+                        label: CustomText(
+                          text: '$numOfLikes',
+                          fontSize: 13,
+                          color: lpSoftBlush,
+                          fontFamily: 'Frutiger',
                         ),
-                      ],
+                      ),
+                      TextButton.icon(
+                        onPressed: () {},
+                        icon: const Icon(
+                          Icons.comment,
+                          size: 18,
+                          color: lpRoseCrimson,
+                        ),
+                        label: CustomText(
+                          text: 'Comment',
+                          fontSize: 13,
+                          color: lpSoftBlush,
+                          fontFamily: 'Frutiger',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Divider(height: 1, color: lpWineBerry),
+                const SizedBox(height: 12),
+
+                // Write a comment bar
+                Row(
+                  children: [
+                    const _DefaultAvatar(radius: 16),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Container(
+                        height: 38,
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        alignment: Alignment.centerLeft,
+                        decoration: BoxDecoration(
+                          color: lpDeepIndigo,
+                          borderRadius: BorderRadius.circular(19),
+                          border: Border.all(color: lpWineBerry),
+                        ),
+                        child: CustomText(
+                          text: 'Write a comment...',
+                          fontSize: 13,
+                          color: lpSoftBlush.withValues(alpha: 0.65),
+                          fontFamily: 'Frutiger',
+                        ),
+                      ),
                     ),
                   ],
                 ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            _PostImageWidget(imageUrl: postImageUrl),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _LikeButtonWidget(likes: numOfLikes),
-                const _CommentButtonWidget(),
-              ],
-            ),
-            Row(
-              children: [
-                _UserAvatarWidget(imageUrl: avatarUrl, radius: 14),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Container(
-                  padding: EdgeInsets.only(left: ScreenUtil().setWidth(10)),
-                  alignment: Alignment.centerLeft,
-                  height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(320),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(ScreenUtil().setSp(10)),
-                    ),
-                  ),
-                  child: CustomText(
-                    text: 'Write a comment...',
-                    fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
-                  ),
+
+                const SizedBox(height: 12),
+
+                CustomText(
+                  text: 'View all comments',
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  color: lpWarmAmber,
+                  fontFamily: 'Frutiger',
                 ),
               ],
             ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _PostImageWidget extends StatelessWidget {
-  final String? imageUrl;
+class _PostImage extends StatelessWidget {
+  final String imageUrl;
 
-  const _PostImageWidget({this.imageUrl});
+  const _PostImage({required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
-    if (imageUrl == null || imageUrl!.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: ScreenUtil().setHeight(5)),
-      child: Image(
-        image: NetworkImage(imageUrl!),
-        width: double.infinity,
-        fit: BoxFit.cover,
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) return child;
-          return const Center(child: CircularProgressIndicator());
-        },
-        errorBuilder: (context, error, stackTrace) {
-          return const SizedBox.shrink();
-        },
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: Image.network(
+          imageUrl,
+          width: double.infinity,
+          fit: BoxFit.cover,
+          loadingBuilder: (context, child, loadingProgress) {
+            if (loadingProgress == null) return child;
+            return Container(
+              color: lpDeepIndigo,
+              child: const Center(
+                child: CircularProgressIndicator(color: lpWarmAmber),
+              ),
+            );
+          },
+          errorBuilder: (context, error, stackTrace) {
+            return const SizedBox.shrink();
+          },
+        ),
       ),
     );
   }
 }
 
-class _UserAvatarWidget extends StatelessWidget {
+class _DefaultAvatar extends StatelessWidget {
   final String? imageUrl;
   final double radius;
 
-  const _UserAvatarWidget({this.imageUrl, this.radius = 18});
+  const _DefaultAvatar({this.imageUrl, this.radius = 20});
 
   @override
   Widget build(BuildContext context) {
-    final scaledRadius = ScreenUtil().setSp(radius);
+    final bool hasAvatar = imageUrl != null && imageUrl!.trim().isNotEmpty;
 
     return CircleAvatar(
-      radius: scaledRadius,
-      backgroundColor: Colors.grey[300],
-      backgroundImage: (imageUrl != null && imageUrl!.isNotEmpty)
-          ? NetworkImage(imageUrl!)
-          : null,
-      child: (imageUrl == null || imageUrl!.isEmpty)
+      radius: radius,
+      backgroundColor: lpWineBerry,
+      backgroundImage: hasAvatar ? NetworkImage(imageUrl!) : null,
+      child: !hasAvatar
           ? Icon(
               Icons.person,
-              size: scaledRadius * 1.1,
-              color: Colors.grey[700],
+              size: radius * 1.25,
+              color: lpSoftBlush,
             )
           : null,
-    );
-  }
-}
-
-class _LikeButtonWidget extends StatelessWidget {
-  final int likes;
-
-  const _LikeButtonWidget({required this.likes});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextButton.icon(
-      onPressed: () {},
-      icon: const Icon(Icons.thumb_up, color: fbPrimary),
-      label: CustomText(
-        text: '$likes',
-        fontSize: ScreenUtil().setSp(12),
-        color: fbDarkPrimary,
-      ),
-    );
-  }
-}
-
-class _CommentButtonWidget extends StatelessWidget {
-  const _CommentButtonWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return TextButton.icon(
-      onPressed: () {},
-      icon: const Icon(Icons.comment, color: fbDarkPrimary),
-      label: CustomText(
-        text: 'Comment',
-        fontSize: ScreenUtil().setSp(12),
-        color: fbDarkPrimary,
-      ),
     );
   }
 }

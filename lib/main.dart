@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:corpuz_comprog1/constants.dart';
 import 'package:corpuz_comprog1/screens/home_screen.dart';
 import 'package:corpuz_comprog1/screens/newsfeed_screen.dart';
 
@@ -19,7 +20,17 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: appName,
+          theme: ThemeData(
+            scaffoldBackgroundColor: lpDeepIndigo,
+            fontFamily: 'Frutiger',
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: lpDarkPlum,
+              primary: lpWineBerry,
+              secondary: lpWarmAmber,
+              surface: lpDarkPlum,
+            ),
+          ),
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsfeedScreen(),

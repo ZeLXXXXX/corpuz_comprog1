@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
-const Color fbPrimary = Color(0xFF0167f8);
-const Color fbSecondary = Color(0xFF003bb3);
-const Color fbDarkPrimary = Color(0xFF021452);
-const Color fbLightPrimary = Color(0xFF74b7fb);
-const Color fbTextColorWhite = Color(0xFFe0f0fd);
+const String appName = 'Instagram';
+
+const Color lpDeepIndigo = Color(0xFF1B1931);
+const Color lpDarkPlum = Color(0xFF44174E);
+const Color lpWineBerry = Color(0xFF662249);
+const Color lpRoseCrimson = Color(0xFFA34054);
+const Color lpWarmAmber = Color(0xFFED9E59);
+const Color lpSoftBlush = Color(0xFFE9BCB9);
